@@ -57,6 +57,6 @@
     "url": "git+https://github.com/takao-dev/webcrypto-secure-storage.git"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }
