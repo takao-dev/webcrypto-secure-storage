@@ -59,10 +59,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release already exists; leaving it unchanged."
           else
-            gh release create "$RELEASE_TAG" --generate-notes --title "Release $RELEASE_TAG"
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --generate-notes --title "Release $RELEASE_TAG"
           fi
 
   publish:
