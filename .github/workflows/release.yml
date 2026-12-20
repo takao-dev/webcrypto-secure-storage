@@ -102,8 +102,8 @@ jobs:
             echo "Expected exactly one tested package tarball."
             exit 1
           fi
-          if [[ -n "${NODE_AUTH_TOKEN:-}" ]]; then
-            npm publish "${packages[0]}" --ignore-scripts --provenance --access public
-          else
-            echo "::warning::NPM_TOKEN secret is not configured; skipping npm publish."
+          if [[ -z "${NODE_AUTH_TOKEN:-}" ]]; then
+            echo "::error::NPM_TOKEN secret is not configured; npm publish cannot proceed."
+            exit 1
           fi
+          npm publish "${packages[0]}" --ignore-scripts --provenance --access public
