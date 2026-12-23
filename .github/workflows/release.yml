@@ -107,20 +107,16 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22.x'
-          registry-url: 'https://registry.npmjs.org'
+
+      - name: Update npm for trusted publishing
+        run: npm install --global npm@11
 
       - name: Publish with provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           shopt -s nullglob
           packages=(release-artifacts/*.tgz)
           if [[ ${#packages[@]} -ne 1 ]]; then
             echo "Expected exactly one tested package tarball."
-            exit 1
-          fi
-          if [[ -z "${NODE_AUTH_TOKEN:-}" ]]; then
-            echo "::error::NPM_TOKEN secret is not configured; npm publish cannot proceed."
             exit 1
           fi
           npm publish "./${packages[0]}" --ignore-scripts --provenance --access public
